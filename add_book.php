@@ -1,10 +1,5 @@
 <?php 
 session_start();
-
-
-
-
-
 $server_name="localhost";
 $username="root";
 $pass="";
@@ -15,16 +10,7 @@ if($conn->connect_error){
     die("connection failed:");
 }
  ?>
-
-
-
-
-
-
-
 <?php 
-
-
 if(isset($_POST['pubName'])){
   $title=$_POST['title'];
   $author=$_POST['author'];
@@ -32,8 +18,7 @@ if(isset($_POST['pubName'])){
   $isbn=$_POST['isbn'];
   $category_id=$_POST['category_id'];
   $datetime= date("y-m-d H:i:s");
-  $sql="insert into books(title,author,publication_year,isbn,category_id,created_at) Values('$title','$author','$publication_year','$isbn','$category_id', '$datetime') ";
-  
+  $sql="insert into books(title,author,publication_year,isbn,category_id,created_at) Values('$title','$author','$publication_year','$isbn','$category_id', '$datetime') "; 
   $result=mysqli_query($conn,$sql);
  header("location: manage_book.php");
 }
@@ -42,15 +27,7 @@ function getcategories($conn){
   $result= $conn->query($sql);
   return $result;
 }
-
-
-
-
-
 ?>
-
-
-
 
 <!DOCTYPE html>
 <html lang="en">
@@ -317,4 +294,5 @@ function getcategories($conn){
    <script src="./assets/bundle.min.js" ></script>
 <script src="./assets/fontawsom.js" crossorigin="anonymous"></script>
 </body>
+
 </html>
